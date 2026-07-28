@@ -18,6 +18,7 @@ class Task():
             f"priority: {self.priority}"
         )
     
+    
     def __repr__(self):
         return self.__str__()
 
@@ -95,14 +96,14 @@ class Task_List():
             self.save_to_file(i)
 
 def new_task():
-    Performer = input("Performer: ").strip()
+    Performer = input("Performer name:: ").strip()
     Discription = input("Discription:").strip()
-    id = input("id: ").strip()
+    id = input("performer id: ").strip()
     while True:
         try:
-            priority = int(input("priority (1, 2, 3): ").strip())
+            priority = int(input("priority (1 low, 2 medium, 3 high): ").strip())
         except ValueError:
-            print("invalid priority(1, 2, 3)")
+            print("invalid priority. must be (1, 2, 3)")
             continue
         if 1 <= priority <= 3:
             return Task(Performer, Discription, id, priority)
@@ -123,7 +124,7 @@ def new_task():
 #     return False
 
 def get_id():
-    id = input("enter task id: ").strip()
+    id = input("enter task id to search: ").strip()
     return id
 
 def run_add(manager):
@@ -146,7 +147,7 @@ def run_dispaly(manager):
 def run_remove(manager):
     id = get_id()
     if manager.remove(id):
-        print("task removed")
+        print("task were removed")
     else:
         print("task not found")
 
@@ -164,7 +165,7 @@ def main():
         print("5. exit")
         raw_choice = input("enter your choice: ")
         if not raw_choice.isdigit():
-            print("Enter a number!")
+            print("please Enter a number!")
             continue
 
         choice = int(raw_choice)
@@ -181,7 +182,7 @@ def main():
             case 5:
                 break
             case _:
-                print("invalid choice!!")
+                print("invalid choice!! try again")
 
 
 if __name__ == "__main__":
